@@ -24,7 +24,10 @@ function Category() {
         setLoading(true);
         setError("");
 
-        const [categoryRows, productRows] = await Promise.all([fetchCategories(), fetchProducts()]);
+        const [categoryRows, productRows] = await Promise.all([
+          fetchCategories(),
+          fetchProducts(),
+        ]);
 
         setCategories(categoryRows);
         setProducts(productRows);
@@ -95,9 +98,20 @@ function Category() {
     });
   }, [category, products, search, sectionOverview]);
 
+  const isEmptyCategory =
+    !loading &&
+    !error &&
+    ((sectionOverview && groupedSections.length === 0) ||
+      (!sectionOverview && categoryProducts.length === 0));
+
   return (
     <section className="products-section">
-      <SeoHead title={categoryTitle} description={`Shop ${categoryTitle} online in Pakistan with nationwide delivery.`} path={`/category/${category}`} />
+      <SeoHead
+        title={categoryTitle}
+        description={`Shop ${categoryTitle} online in Pakistan with nationwide delivery at The Hookah Shop Pakistan.`}
+        path={`/category/${category}`}
+        noIndex={isEmptyCategory}
+      />
       <div className="products-container">
         <h1 className="section-title">{categoryTitle}</h1>
 
@@ -126,7 +140,12 @@ function Category() {
             ) : (
               <div className="empty-state">
                 <h3>No products found in this section</h3>
-                <p>Create admin subcategories and assign products to them.</p>
+                <p>Explore our full collection or pick another category.</p>
+                <div style={{ marginTop: "18px" }}>
+                  <Link to="/products">
+                    <button className="view-btn">VIEW ALL PRODUCTS</button>
+                  </Link>
+                </div>
               </div>
             )}
           </>
@@ -143,7 +162,12 @@ function Category() {
             {categoryProducts.length === 0 ? (
               <div className="empty-state">
                 <h3>No products found in this category</h3>
-                <p>Use a different search term or choose another category.</p>
+                <p>Use a different search term or browse all available products.</p>
+                <div style={{ marginTop: "18px" }}>
+                  <Link to="/products">
+                    <button className="view-btn">VIEW ALL PRODUCTS</button>
+                  </Link>
+                </div>
               </div>
             ) : null}
           </>
