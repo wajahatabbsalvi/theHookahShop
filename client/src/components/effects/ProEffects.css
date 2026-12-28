@@ -1,0 +1,160 @@
+/* =====================================================
+   PRO FX CINEMATIC PACK (Remove this single import in
+   App.jsx to disable extra effects instantly!)
+   1. 3D Product Hover (desktop)
+   2. Balanced Cinematic Smoke Hero + Warm Grading
+   3. Champagne Gold Shimmer Effects
+   4. Animated Product Cards (staggered entrance)
+   5. Premium Page Transitions
+   6. Anamorphic Light Flare Sweep & Navbar Shimmer
+   7. Cinematic Corner Smoke Warm Tint
+===================================================== */
+
+/* 5. Premium Page Transitions */
+.page-transition {
+  animation: proPageEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes proPageEnter {
+  0%   { opacity: 0; transform: translate3d(0, 14px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* 6. Anamorphic Light Flare Sweep across Hero (60fps GPU transform) */
+.hero-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 36%,
+    rgba(245, 215, 122, 0.08) 46%,
+    rgba(255, 255, 255, 0.11) 50%,
+    rgba(245, 215, 122, 0.06) 54%,
+    transparent 64%
+  );
+  transform: translate3d(-110%, 0, 0);
+  animation: heroFlareSweep 9s ease-in-out infinite 1.8s;
+  will-change: transform;
+}
+
+@keyframes heroFlareSweep {
+  0%   { transform: translate3d(-110%, 0, 0); }
+  38%  { transform: translate3d(110%, 0, 0); }
+  100% { transform: translate3d(110%, 0, 0); }
+}
+
+/* Subtle shimmering gold-silver hairline on navbar bottom */
+.navbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.55), rgba(255, 255, 255, 0.65), rgba(212, 175, 55, 0.55), transparent);
+  background-size: 200% 100%;
+  animation: navGoldFlow 6s linear infinite;
+}
+
+@keyframes navGoldFlow {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* 3. Champagne Gold Shimmer Effects */
+.hero-title {
+  text-shadow: 0 12px 42px rgba(0, 0, 0, 0.85), 0 0 28px rgba(212, 175, 55, 0.18);
+}
+
+.hero-title-glow {
+  background: linear-gradient(120deg, #ffffff 8%, #f5d77a 36%, #d4af37 54%, #ffffff 78%);
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 4.2s linear infinite;
+}
+
+.section-title::after {
+  background: linear-gradient(90deg, transparent, #d4af37, #f5d77a, #d4af37, transparent) !important;
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.6);
+}
+
+.hero-cta-btn {
+  border-color: #f5d77a !important;
+  background: linear-gradient(135deg, #d4af37 0%, #f5d77a 52%, #c9a227 100%) !important;
+  color: #050505 !important;
+  box-shadow: 0 12px 32px rgba(212, 175, 55, 0.28);
+}
+
+.hero-cta-btn:hover {
+  box-shadow: 0 18px 42px rgba(212, 175, 55, 0.48) !important;
+}
+
+.hero-scroll-cue {
+  filter: drop-shadow(0 0 10px rgba(245, 215, 122, 0.45));
+}
+
+.scroll-progress-bar {
+  background: linear-gradient(90deg, #71717a, #d4af37, #f5d77a, #ffffff) !important;
+}
+
+@keyframes goldShimmer {
+  0%   { background-position: 0% center; }
+  100% { background-position: 240% center; }
+}
+
+/* 4. Animated Product Cards (staggered entrance) */
+.products-grid .product-link {
+  animation: proCardIn 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.products-grid .product-link:nth-child(2n) { animation-delay: 0.06s; }
+.products-grid .product-link:nth-child(3n) { animation-delay: 0.12s; }
+.products-grid .product-link:nth-child(4n) { animation-delay: 0.18s; }
+
+@keyframes proCardIn {
+  0%   { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.97); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* 1. 3D Product Hover (desktop) */
+@media (hover: hover) {
+  .product-link {
+    perspective: 900px;
+  }
+  .product-card {
+    transform-style: preserve-3d;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.35s ease;
+  }
+  .product-card:hover {
+    transform: translate3d(0, -10px, 16px) rotateX(4deg) rotateY(-3deg) !important;
+    border-color: #d4af37 !important;
+    box-shadow: 0 26px 52px rgba(0, 0, 0, 0.72), 0 0 22px rgba(212, 175, 55, 0.28);
+  }
+}
+
+/* 2. Balanced Cinematic Smoke Hero Boost (rich but clear video!) */
+.smoke-plume {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(245, 232, 198, 0.11) 30%,
+    rgba(200, 205, 214, 0.05) 54%,
+    transparent 72%
+  ) !important;
+}
+
+/* 7. Subtle warm cinematic tint on bottom Corner Smoke */
+.cm-puff {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.44) 0%,
+    rgba(242, 232, 210, 0.22) 32%,
+    rgba(190, 195, 205, 0.08) 56%,
+    transparent 76%
+  ) !important;
+}

@@ -1,3 +1,4 @@
+import SeoHead from "../components/seo/SeoHead";
 import { useLocation } from "react-router-dom";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -78,7 +79,7 @@ function Checkout() {
       const message = buildWhatsAppMessage();
       const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
-      window.location.href = whatsappUrl;
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 
       setSuccessMessage("Opening WhatsApp with your order details.");
     } catch (error) {
@@ -90,6 +91,7 @@ function Checkout() {
 
   return (
     <div className="page-shell container">
+      <SeoHead title="Checkout" description="Complete your order securely via WhatsApp." path="/checkout" noIndex />
       <div className="page-header">
         <h1>Checkout</h1>
           <p>Finalize your order on WhatsApp using your verified email account.</p>

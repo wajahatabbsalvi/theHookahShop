@@ -1,3 +1,4 @@
+import SeoHead from "../components/seo/SeoHead";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import ProductCard from "../components/product/ProductCard";
@@ -65,6 +66,7 @@ function Home() {
 
   return (
     <>
+      <SeoHead path="/" />
       <Hero />
 
       {loading ? (

@@ -1,0 +1,195 @@
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 44%, transparent 44%, rgba(0, 0, 0, 0.54) 100%),
+    linear-gradient(to top, rgba(5, 5, 5, 0.82) 0%, transparent 26%);
+}
+
+.smoke-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+/* Rolling Mist Waves along bottom */
+.smoke-wave {
+  position: absolute;
+  left: -25%;
+  width: 150%;
+  height: 46%;
+  bottom: -14%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.smoke-w1 {
+  background:
+    radial-gradient(ellipse 36% 52% at 20% 72%, rgba(255, 255, 255, 0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 56% at 55% 78%, rgba(235, 238, 245, 0.13) 0%, transparent 72%),
+    radial-gradient(ellipse 34% 48% at 84% 70%, rgba(255, 255, 255, 0.12) 0%, transparent 70%);
+  animation: waveDriftA 18s ease-in-out infinite alternate;
+}
+
+.smoke-w2 {
+  bottom: -10%;
+  height: 40%;
+  background:
+    radial-gradient(ellipse 32% 48% at 32% 76%, rgba(255, 255, 255, 0.11) 0%, transparent 72%),
+    radial-gradient(ellipse 38% 50% at 72% 74%, rgba(220, 224, 232, 0.11) 0%, transparent 72%);
+  animation: waveDriftB 14s ease-in-out infinite alternate;
+}
+
+@keyframes waveDriftA {
+  0% { transform: translate3d(-4%, 0, 0) scaleY(1); }
+  100% { transform: translate3d(5%, -6%, 0) scaleY(1.12); }
+}
+
+@keyframes waveDriftB {
+  0% { transform: translate3d(5%, 2%, 0) scaleY(1.06); }
+  100% { transform: translate3d(-5%, -4%, 0) scaleY(0.95); }
+}
+
+/* 6 Rising Volumetric Hookah Smoke Plumes (NO blur filter = ultra fast!) */
+.smoke-plume {
+  position: absolute;
+  bottom: -26%;
+  border-radius: 50%;
+  opacity: 0;
+  will-change: transform, opacity;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(232, 235, 240, 0.18) 26%,
+    rgba(200, 205, 214, 0.08) 48%,
+    rgba(200, 205, 214, 0) 70%
+  );
+}
+
+.smoke-p1 { left: -6%; width: 46vw; height: 46vw; max-width: 620px; max-height: 620px; animation: smokeLiftL 11s ease-out infinite; }
+.smoke-p2 { right: -8%; width: 52vw; height: 52vw; max-width: 680px; max-height: 680px; animation: smokeLiftR 13.5s ease-out infinite 1.8s; }
+.smoke-p3 { left: 26%; width: 44vw; height: 44vw; max-width: 580px; max-height: 580px; animation: smokeLiftC 12.5s ease-out infinite 3.6s; }
+.smoke-p4 { left: 8%; width: 38vw; height: 38vw; max-width: 500px; max-height: 500px; animation: smokeLiftR 14s ease-out infinite 5.5s; }
+.smoke-p5 { right: 14%; width: 40vw; height: 40vw; max-width: 520px; max-height: 520px; animation: smokeLiftL 12s ease-out infinite 7.2s; }
+.smoke-p6 { left: 42%; width: 36vw; height: 36vw; max-width: 460px; max-height: 460px; animation: smokeLiftC 10.5s ease-out infinite 8.8s; }
+
+@keyframes smokeLiftL {
+  0%   { transform: translate3d(0, 12%, 0) scale(0.75); opacity: 0; }
+  18%  { opacity: 0.44; }
+  60%  { transform: translate3d(14%, -46%, 0) scale(1.22); opacity: 0.26; }
+  100% { transform: translate3d(24%, -102%, 0) scale(1.52); opacity: 0; }
+}
+
+@keyframes smokeLiftR {
+  0%   { transform: translate3d(0, 14%, 0) scale(0.72); opacity: 0; }
+  20%  { opacity: 0.4; }
+  62%  { transform: translate3d(-15%, -48%, 0) scale(1.26); opacity: 0.24; }
+  100% { transform: translate3d(-25%, -104%, 0) scale(1.55); opacity: 0; }
+}
+
+@keyframes smokeLiftC {
+  0%   { transform: translate3d(-4%, 15%, 0) scale(0.7); opacity: 0; }
+  22%  { opacity: 0.38; }
+  64%  { transform: translate3d(8%, -52%, 0) scale(1.3); opacity: 0.24; }
+  100% { transform: translate3d(-3%, -108%, 0) scale(1.6); opacity: 0; }
+}
+
+/* Rising Vapor / Ember Specks */
+.vapor-mote {
+  position: absolute;
+  bottom: -12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: moteRise linear infinite;
+}
+
+.vm-1  { left: 8%;  width: 3px; height: 3px; animation-duration: 7.5s; animation-delay: 0s; }
+.vm-2  { left: 19%; width: 5px; height: 5px; animation-duration: 10s;  animation-delay: 1.2s; }
+.vm-3  { left: 31%; width: 3px; height: 3px; animation-duration: 8.5s; animation-delay: 2.5s; }
+.vm-4  { left: 42%; width: 4px; height: 4px; animation-duration: 9.2s; animation-delay: 0.6s; }
+.vm-5  { left: 53%; width: 5px; height: 5px; animation-duration: 11s;  animation-delay: 3.2s; }
+.vm-6  { left: 64%; width: 3px; height: 3px; animation-duration: 8s;   animation-delay: 1.8s; }
+.vm-7  { left: 74%; width: 4px; height: 4px; animation-duration: 9.8s; animation-delay: 4s; }
+.vm-8  { left: 83%; width: 5px; height: 5px; animation-duration: 10.5s;animation-delay: 0.9s; }
+.vm-9  { left: 91%; width: 3px; height: 3px; animation-duration: 7.8s; animation-delay: 2.9s; }
+.vm-10 { left: 48%; width: 4px; height: 4px; animation-duration: 12s;  animation-delay: 4.5s; }
+
+@keyframes moteRise {
+  0%   { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+  15%  { opacity: 0.72; }
+  55%  { transform: translate3d(16px, -48vh, 0) scale(1.1); opacity: 0.45; }
+  100% { transform: translate3d(-12px, -94vh, 0) scale(0.6); opacity: 0; }
+}
+
+.live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffffff;
+  margin-right: 9px;
+  box-shadow: 0 0 10px #ffffff;
+  animation: dotPulse 1.6s ease-in-out infinite;
+  vertical-align: middle;
+}
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.72); }
+}
+
+.hero-title-glow {
+  background: linear-gradient(120deg, #ffffff 10%, #a1a1aa 48%, #ffffff 78%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: chromeShimmer 4.5s linear infinite;
+}
+
+@keyframes chromeShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+/* Scroll Cue Mouse */
+.hero-scroll-cue {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  opacity: 0.8;
+}
+
+.scroll-mouse {
+  width: 22px;
+  height: 36px;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  border-radius: 999px;
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+.scroll-wheel {
+  width: 3px;
+  height: 7px;
+  border-radius: 999px;
+  background: #ffffff;
+  animation: wheelDrop 1.5s ease-in-out infinite;
+}
+
+@keyframes wheelDrop {
+  0%   { transform: translate3d(0, 0, 0); opacity: 1; }
+  80%  { transform: translate3d(0, 10px, 0); opacity: 0; }
+  100% { transform: translate3d(0, 0, 0); opacity: 0; }
+}

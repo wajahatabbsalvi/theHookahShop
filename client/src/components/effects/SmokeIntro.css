@@ -1,0 +1,78 @@
+.smoke-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+  overflow: hidden;
+  background: rgba(5, 5, 5, 0.55);
+  animation: introFadeOut 2.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.si-center-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 55%, rgba(255, 255, 255, 0.42) 0%, rgba(220, 224, 232, 0.18) 38%, transparent 70%);
+  animation: puffExpandCenter 2.2s ease-out forwards;
+}
+
+.si-puff {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(228, 230, 236, 0.42) 30%,
+    rgba(190, 195, 205, 0.18) 55%,
+    rgba(190, 195, 205, 0) 76%
+  );
+  will-change: transform, opacity;
+}
+
+.si-1 { left: -12%; bottom: -18%; width: 62vw; height: 62vw; animation: siLeft 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.si-2 { right: -12%; bottom: -16%; width: 64vw; height: 64vw; animation: siRight 2.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.si-3 { left: 18%; bottom: -20%; width: 58vw; height: 58vw; animation: siUp 2.1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.si-4 { left: -8%; top: 10%; width: 52vw; height: 52vw; animation: siDriftL 2.25s ease-out forwards; }
+.si-5 { right: -8%; top: 12%; width: 54vw; height: 54vw; animation: siDriftR 2.25s ease-out forwards; }
+.si-6 { left: 26%; top: -10%; width: 50vw; height: 50vw; animation: siUpFast 2.0s ease-out forwards; }
+.si-7 { left: 38%; bottom: 4%; width: 46vw; height: 46vw; animation: puffExpandCenter 2.3s ease-out forwards; }
+
+@keyframes introFadeOut {
+  0%   { opacity: 1; }
+  58%  { opacity: 0.92; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+@keyframes siLeft {
+  0%   { transform: translate3d(18%, 12%, 0) scale(0.7); opacity: 0.95; }
+  100% { transform: translate3d(-46%, -22%, 0) scale(1.65); opacity: 0; }
+}
+
+@keyframes siRight {
+  0%   { transform: translate3d(-18%, 12%, 0) scale(0.7); opacity: 0.95; }
+  100% { transform: translate3d(46%, -24%, 0) scale(1.68); opacity: 0; }
+}
+
+@keyframes siUp {
+  0%   { transform: translate3d(0, 10%, 0) scale(0.75); opacity: 0.92; }
+  100% { transform: translate3d(4%, -46%, 0) scale(1.72); opacity: 0; }
+}
+
+@keyframes siDriftL {
+  0%   { transform: translate3d(12%, 0, 0) scale(0.8); opacity: 0.85; }
+  100% { transform: translate3d(-40%, -18%, 0) scale(1.55); opacity: 0; }
+}
+
+@keyframes siDriftR {
+  0%   { transform: translate3d(-12%, 0, 0) scale(0.8); opacity: 0.85; }
+  100% { transform: translate3d(40%, -18%, 0) scale(1.55); opacity: 0; }
+}
+
+@keyframes siUpFast {
+  0%   { transform: translate3d(0, 16%, 0) scale(0.8); opacity: 0.8; }
+  100% { transform: translate3d(0, -34%, 0) scale(1.55); opacity: 0; }
+}
+
+@keyframes puffExpandCenter {
+  0%   { transform: scale(0.72); opacity: 0.92; }
+  100% { transform: scale(1.75); opacity: 0; }
+}

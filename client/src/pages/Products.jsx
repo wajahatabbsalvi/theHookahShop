@@ -1,3 +1,4 @@
+import SeoHead from "../components/seo/SeoHead";
 import { useEffect, useState } from "react";
 import ProductCard from "../components/product/ProductCard";
 import { useSearchParams } from "react-router-dom";
@@ -29,6 +30,7 @@ function Products() {
 
   return (
     <section className="products-section">
+      <SeoHead title="All Products" description="Browse all premium hookahs, shisha flavours, bowls, and accessories delivered across Pakistan." path="/products" />
       <div className="products-container">
         <h1 className="section-title">ALL PRODUCTS</h1>
 

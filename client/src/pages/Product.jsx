@@ -1,3 +1,4 @@
+import SeoHead from "../components/seo/SeoHead";
 import { useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import "./productPage.css";
@@ -89,6 +90,7 @@ function Product() {
 
   return (
     <section className="product-page">
+      <SeoHead title={product.name} description={(product.description || `Buy ${product.name} online in Pakistan at The Hookah Shop.`).slice(0, 155)} path={`/product/${product.id}`} />
       <div className="product-container">
 
         <div className="product-image">
@@ -143,7 +145,7 @@ function Product() {
               BACK TO PRODUCTS
             </Link>
 
-            <button className="secondary-action-btn" onClick={() => addToCart(product)}>
+            <button className="secondary-action-btn" onClick={() => { addToCart(product); openCart(); }}>
               ADD TO CART
             </button>
 

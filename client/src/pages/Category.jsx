@@ -1,3 +1,4 @@
+import SeoHead from "../components/seo/SeoHead";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import ProductCard from "../components/product/ProductCard";
@@ -96,6 +97,7 @@ function Category() {
 
   return (
     <section className="products-section">
+      <SeoHead title={categoryTitle} description={`Shop ${categoryTitle} online in Pakistan with nationwide delivery.`} path={`/category/${category}`} />
       <div className="products-container">
         <h1 className="section-title">{categoryTitle}</h1>
 

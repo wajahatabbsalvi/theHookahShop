@@ -1,3 +1,4 @@
+import SeoHead from "../components/seo/SeoHead";
 import { useEffect } from "react";
 import "./aboutPage.css";
 
@@ -8,6 +9,8 @@ function About() {
   }, []);
 
   return (
+    <>
+      <SeoHead title="About Us" description="Learn about The Hookah Shop Pakistan — trusted since 2016 for premium hookahs and accessories." path="/about" />
     <section className="about-page">
       <div className="about-container">
         
@@ -145,6 +148,7 @@ function About() {
 
       </div>
     </section>
+      </>
   );
 }
 
