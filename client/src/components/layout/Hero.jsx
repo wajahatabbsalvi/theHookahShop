@@ -4,6 +4,7 @@ import { FaStar, FaCheckCircle, FaTruck, FaFire } from "react-icons/fa";
 import heroHookahVideo from "../../assets/herohookah2.mp4";
 import { optimizeCloudinaryUrl, resolveImageUrl } from "../../services/api";
 import "./HeroSmoke.css";
+import RealSmokeOverlay from "../effects/RealSmokeOverlay";
 import "./HeroShowcase.css";
 
 function formatPrice(val) {
@@ -74,7 +75,10 @@ function Hero({ products = [], categories = [] }) {
       <div className="hero-overlay" />
       <div className="hero-vignette" aria-hidden="true" />
 
-      {/* Fast 60fps Volumetric Smoke behind content */}
+      {/* Real Multi-Layer Smoke Video Footage (plays automatically once smoke-real.webm/.mp4 is in client/public/) */}
+      <RealSmokeOverlay />
+
+      {/* Fast 60fps Volumetric Smoke fallback behind content */}
       <div className="smoke-stage" aria-hidden="true">
         <span className="smoke-wave smoke-w1" />
         <span className="smoke-wave smoke-w2" />
