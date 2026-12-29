@@ -91,13 +91,13 @@ function CornerSmoke() {
 
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    let dpr = 1;
     const isMobile = width < 680;
 
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      dpr = 1;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -114,7 +114,7 @@ function CornerSmoke() {
     ];
 
     const particles = [];
-    const maxParticles = isMobile ? 28 : 48;
+    const maxParticles = isMobile ? 12 : 22;
 
     const spawnBurst = (side, count) => {
       const originX = side === "left" ? -18 : width + 18;
@@ -154,8 +154,8 @@ function CornerSmoke() {
     const burstInterval = setInterval(() => {
       const side = burstToggle % 2 === 0 ? "left" : "right";
       burstToggle += 1;
-      spawnBurst(side, isMobile ? 6 : 10);
-    }, 4800);
+      spawnBurst(side, isMobile ? 3 : 5);
+    }, 5500);
 
     let rafId = 0;
     let lastTime = performance.now();
