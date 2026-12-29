@@ -1,0 +1,203 @@
+.reviews-section {
+  position: relative;
+  padding: 78px 0 72px;
+  background: #060607;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+
+.reviews-header {
+  text-align: center;
+  padding: 0 20px;
+  margin-bottom: 42px;
+}
+
+.reviews-title {
+  margin: 0 0 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(24px, 3.6vw, 40px);
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: linear-gradient(120deg, #f5d77a 0%, #d4af37 45%, #f5d77a 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 5s linear infinite;
+}
+
+.reviews-subtitle {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #d4d4d8;
+  letter-spacing: 0.3px;
+}
+
+.reviews-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 12px 0;
+}
+
+.reviews-marquee::before,
+.reviews-marquee::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 90px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.reviews-marquee::before {
+  left: 0;
+  background: linear-gradient(90deg, #060607 0%, transparent 100%);
+}
+
+.reviews-marquee::after {
+  right: 0;
+  background: linear-gradient(270deg, #060607 0%, transparent 100%);
+}
+
+.reviews-track {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  width: max-content;
+  animation: reviewsScroll 38s linear infinite;
+  will-change: transform;
+}
+
+.reviews-marquee:hover .reviews-track {
+  animation-play-state: paused;
+}
+
+@keyframes reviewsScroll {
+  0%   { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.review-card {
+  width: 300px;
+  flex-shrink: 0;
+  background: #121215;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.3s ease;
+}
+
+.review-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(212, 175, 55, 0.65);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.65), 0 0 18px rgba(212, 175, 55, 0.16);
+}
+
+.review-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.review-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #e6bf4d;
+  font-size: 13px;
+  padding-top: 4px;
+}
+
+.review-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #0a0a0c;
+  flex-shrink: 0;
+}
+
+.review-quote {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #f4f4f5;
+  font-weight: 500;
+  flex: 1;
+}
+
+.review-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.review-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.review-city {
+  font-size: 11px;
+  font-weight: 500;
+  color: #a1a1aa;
+}
+
+.review-verified-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d4af37 0%, #f0cd67 52%, #c9a227 100%);
+  color: #0a0a0a;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.reviews-cta-wrap {
+  text-align: center;
+  margin-top: 34px;
+}
+
+.reviews-share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 28px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #d4af37 0%, #f0cd67 55%, #c9a227 100%);
+  color: #0a0a0a;
+  font-family: 'Montserrat', 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: 0.3px;
+  box-shadow: 0 10px 26px rgba(212, 175, 55, 0.28);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+}
+
+.reviews-share-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(212, 175, 55, 0.45);
+}
+
+@media (max-width: 640px) {
+  .reviews-section { padding: 54px 0 50px; }
+  .review-card { width: 260px; padding: 16px; }
+  .reviews-marquee::before,
+  .reviews-marquee::after { width: 32px; }
+}

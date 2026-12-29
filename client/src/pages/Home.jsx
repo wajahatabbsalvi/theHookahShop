@@ -1,9 +1,10 @@
 import SeoHead from "../components/seo/SeoHead";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import ProductCard from "../components/product/ProductCard";
 import ProductSlider from "../components/product/ProductSlider";
 import Hero from "../components/layout/Hero";
+import TrustMarquee from "../components/home/TrustMarquee";
+import CustomerReviews from "../components/home/CustomerReviews";
 import { fetchCategories, fetchProducts } from "../services/api";
 
 function Home() {
@@ -67,7 +68,8 @@ function Home() {
   return (
     <>
       <SeoHead path="/" />
-      <Hero />
+      <Hero products={products} />
+      <TrustMarquee />
 
       {loading ? (
         <section className="products-section">
@@ -89,6 +91,8 @@ function Home() {
       ) : null}
 
       {!loading && !error && categories.map(renderSection)}
+
+      <CustomerReviews products={products} />
     </>
   );
 }

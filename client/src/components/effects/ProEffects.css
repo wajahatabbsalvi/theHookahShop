@@ -21,7 +21,8 @@
 }
 
 /* 6. Anamorphic Light Flare Sweep across Hero (60fps GPU transform) */
-.hero-section::after {
+.hero-section::after,
+.hero-split-section::after {
   content: "";
   position: absolute;
   inset: 0;
