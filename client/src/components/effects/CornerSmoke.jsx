@@ -134,7 +134,7 @@ function CornerSmoke() {
           angle: Math.random() * Math.PI * 2,
           spin: (Math.random() - 0.5) * 0.0085,
           alpha: 0,
-          maxAlpha: 0.28 + layer * 0.3;
+          maxAlpha: 0.28 + layer * 0.3,
           life: 0,
           maxLife: 300 + Math.random() * 180, // ~5-8s graceful rise & disperse
           swirlPhase: Math.random() * Math.PI * 2,
