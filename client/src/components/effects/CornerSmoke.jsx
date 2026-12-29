@@ -68,7 +68,7 @@ function createSmokeSprite(size, seed) {
       data[idx] = lum;
       data[idx + 1] = lum;
       data[idx + 2] = Math.min(255, lum + 5);
-      data[idx + 3] = Math.round(alpha * 220);
+      data[idx + 3] = Math.round(alpha * 155);
     }
   }
 
@@ -114,7 +114,7 @@ function CornerSmoke() {
     ];
 
     const particles = [];
-    const maxParticles = isMobile ? 28 : 48;
+    const maxParticles = isMobile ? 22 : 38;
 
     const spawnBurst = (side, count) => {
       const originX = side === "left" ? -18 : width + 18;
@@ -129,12 +129,12 @@ function CornerSmoke() {
           y: originY + Math.random() * 28,
           vx: dir * (0.28 + Math.random() * 0.55) * (0.7 + layer * 0.5),
           vy: -(0.55 + Math.random() * 0.9) * (0.75 + layer * 0.45),
-          size: (isMobile ? 140 : 210) + Math.random() * (isMobile ? 120 : 190),
-          grow: (isMobile ? 0.8 : 1.25) + Math.random() * 1.15,
+          size: (isMobile ? 95 : 135) + Math.random() * (isMobile ? 85 : 140),
+          grow: (isMobile ? 0.55 : 0.8) + Math.random() * 0.85,
           angle: Math.random() * Math.PI * 2,
           spin: (Math.random() - 0.5) * 0.0085,
           alpha: 0,
-          maxAlpha: 0.28 + layer * 0.3;
+          maxAlpha: 0.16 + layer * 0.22,
           life: 0,
           maxLife: 300 + Math.random() * 180, // ~5-8s graceful rise & disperse
           swirlPhase: Math.random() * Math.PI * 2,
@@ -154,8 +154,8 @@ function CornerSmoke() {
     const burstInterval = setInterval(() => {
       const side = burstToggle % 2 === 0 ? "left" : "right";
       burstToggle += 1;
-      spawnBurst(side, isMobile ? 6 : 10);
-    }, 4800);
+      spawnBurst(side, isMobile ? 5 : 8);
+    }, 5500);
 
     let rafId = 0;
     let lastTime = performance.now();
