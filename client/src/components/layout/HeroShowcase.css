@@ -498,3 +498,44 @@
     font-size: 34px;
   }
 }
+
+/* Clean Compact "Before-Style" Hero on Mobile (<= 768px) — Desktop unchanged! */
+@media (max-width: 768px) {
+  .hero-split-section {
+    min-height: 68vh;
+    padding: 46px 0 42px;
+    align-items: center;
+  }
+  .hero-split-grid {
+    width: min(92%, 440px);
+    gap: 0;
+  }
+  .hero-left {
+    gap: 16px;
+    padding: 0 4px;
+  }
+  .hero-featuring-bar,
+  .hero-quick-cats,
+  .hero-right {
+    display: none !important;
+  }
+  .hero-split-title {
+    font-size: 36px;
+    animation-delay: 0.05s;
+  }
+  .hero-split-desc {
+    font-size: 14px;
+    line-height: 1.55;
+    animation-delay: 0.1s;
+  }
+  .hero-trust-row {
+    gap: 12px 16px;
+    font-size: 12px;
+    animation-delay: 0.14s;
+  }
+  .hero-primary-btn {
+    width: 100%;
+    max-width: 310px;
+    animation-delay: 0.18s;
+  }
+}
