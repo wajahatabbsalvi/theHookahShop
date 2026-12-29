@@ -55,10 +55,10 @@ function Footer() {
             <a href="https://wa.me/923178154864" target="_blank" rel="noreferrer" aria-label="WhatsApp">
               <FaWhatsapp />
             </a>
-            <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
+            <a href="https://www.instagram.com/hookahshopinpakistan" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
               <FaInstagram />
             </a>
-            <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook">
+            <a href="https://www.facebook.com/share/1ChpFRuhHT/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
               <FaFacebookF />
             </a>
           </div>

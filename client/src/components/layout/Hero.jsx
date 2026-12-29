@@ -78,23 +78,7 @@ function Hero({ products = [], categories = [] }) {
       {/* Real Multi-Layer Smoke Video Footage (plays automatically once smoke-real.webm/.mp4 is in client/public/) */}
       <RealSmokeOverlay />
 
-      {/* Fast 60fps Volumetric Smoke fallback behind content */}
-      <div className="smoke-stage" aria-hidden="true">
-        <span className="smoke-wave smoke-w1" />
-        <span className="smoke-wave smoke-w2" />
-        <span className="smoke-plume smoke-p1" />
-        <span className="smoke-plume smoke-p2" />
-        <span className="smoke-plume smoke-p3" />
-        <span className="smoke-plume smoke-p4" />
-        <span className="smoke-plume smoke-p5" />
-        <span className="smoke-plume smoke-p6" />
-        <span className="vapor-mote vm-1" />
-        <span className="vapor-mote vm-2" />
-        <span className="vapor-mote vm-3" />
-        <span className="vapor-mote vm-4" />
-        <span className="vapor-mote vm-5" />
-        <span className="vapor-mote vm-6" />
-      </div>
+
 
       <div className="hero-split-grid">
         {/* LEFT COLUMN */}
