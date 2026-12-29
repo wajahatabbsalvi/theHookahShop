@@ -106,11 +106,10 @@ function CornerSmoke() {
     window.addEventListener("resize", resize, { passive: true });
 
     // Pre-bake 3 organic smoke cloud textures ONCE (fast startup, silky 60fps runtime)
-    const spriteSize = isMobile ? 128 : 168;
+    const spriteSize = isMobile ? 84 : 112;
     const sprites = [
       createSmokeSprite(spriteSize, 1.3),
       createSmokeSprite(spriteSize, 5.7),
-      createSmokeSprite(spriteSize, 11.2),
     ];
 
     const particles = [];
