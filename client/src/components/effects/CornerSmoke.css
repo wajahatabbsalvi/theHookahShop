@@ -1,67 +1,16 @@
-.corner-smoke-layer {
+.realistic-corner-smoke {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: 940;
   pointer-events: none;
-  overflow: hidden;
-  contain: strict;
+  mix-blend-mode: screen;
+  opacity: 0.92;
 }
 
-.corner-emitter {
-  position: absolute;
-  bottom: -40px;
-  width: 340px;
-  height: 460px;
-}
-
-.corner-left { left: -90px; }
-.corner-right { right: -90px; }
-
-.cm-puff {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: 240px;
-  height: 240px;
-  margin-left: -120px;
-  border-radius: 50%;
-  opacity: 0;
-  will-change: transform, opacity;
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgba(255, 255, 255, 0.44) 0%,
-    rgba(225, 228, 236, 0.24) 32%,
-    rgba(190, 195, 205, 0.08) 56%,
-    transparent 76%
-  );
-}
-
-/* 6-second cycle: bursts up gently, curls inward, dissolves cleanly */
-.corner-left .cm-a  { animation: cornerLeftRise 6s ease-out infinite 0s; }
-.corner-left .cm-b  { animation: cornerLeftRise 6s ease-out infinite 0.55s; }
-.corner-left .cm-c  { animation: cornerLeftRise 6s ease-out infinite 1.15s; }
-
-.corner-right .cm-a { animation: cornerRightRise 6s ease-out infinite 3s; }
-.corner-right .cm-b { animation: cornerRightRise 6s ease-out infinite 3.55s; }
-.corner-right .cm-c { animation: cornerRightRise 6s ease-out infinite 4.15s; }
-
-@keyframes cornerLeftRise {
-  0%   { transform: translate3d(0, 20px, 0) scale(0.55); opacity: 0; }
-  12%  { opacity: 0.72; }
-  38%  { transform: translate3d(58px, -180px, 0) scale(1.18); opacity: 0.42; }
-  62%  { transform: translate3d(102px, -360px, 0) scale(1.55); opacity: 0; }
-  100% { transform: translate3d(102px, -360px, 0) scale(1.55); opacity: 0; }
-}
-
-@keyframes cornerRightRise {
-  0%   { transform: translate3d(0, 20px, 0) scale(0.55); opacity: 0; }
-  12%  { opacity: 0.72; }
-  38%  { transform: translate3d(-58px, -180px, 0) scale(1.18); opacity: 0.42; }
-  62%  { transform: translate3d(-102px, -360px, 0) scale(1.55); opacity: 0; }
-  100% { transform: translate3d(-102px, -360px, 0) scale(1.55); opacity: 0; }
-}
-
-@media (max-width: 640px) {
-  .corner-emitter { width: 220px; height: 320px; }
-  .cm-puff { width: 170px; height: 170px; margin-left: -85px; }
+@media (prefers-reduced-motion: reduce) {
+  .realistic-corner-smoke {
+    display: none;
+  }
 }

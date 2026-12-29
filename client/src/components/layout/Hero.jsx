@@ -12,28 +12,48 @@ function formatPrice(val) {
   return `Rs. ${num.toLocaleString("en-PK")}`;
 }
 
-function Hero({ products = [] }) {
+function Hero({ products = [], categories = [] }) {
   const showcaseItems = useMemo(() => {
     return products
       .filter((p) => p && p.id && p.imageUrl)
       .slice(0, 12);
   }, [products]);
 
+  // Build real clickable category links from Railway backend
+  const topCategories = useMemo(() => {
+    const parents = categories.filter((c) => c && c.slug && c.parentCategoryId === null);
+    if (parents.length) return parents.slice(0, 5);
+    const anyCats = categories.filter((c) => c && c.slug);
+    return anyCats.slice(0, 5);
+  }, [categories]);
+
+  // Match "Premium Hookahs" / "Hookahs" / "Sheesha" dynamically for primary CTA
+  const primaryCategoryLink = useMemo(() => {
+    const premiumMatch = categories.find(
+      (c) => c?.slug && /premium.*hookah|hookah.*premium/i.test(`${c.name} ${c.slug}`)
+    );
+    if (premiumMatch) return `/category/${premiumMatch.slug}`;
+    const hookahMatch = categories.find(
+      (c) => c?.slug && /hookah|sheesha|shisha/i.test(`${c.name} ${c.slug}`)
+    );
+    if (hookahMatch) return `/category/${hookahMatch.slug}`;
+    return "/products";
+  }, [categories]);
+
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
+  // Auto-advance every 3 seconds
   useEffect(() => {
     if (showcaseItems.length <= 1 || paused) return undefined;
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % showcaseItems.length);
-    }, 4500);
+    }, 3000);
     return () => clearInterval(timer);
   }, [showcaseItems.length, paused]);
 
-  const activeProduct = showcaseItems.length
-    ? showcaseItems[activeIndex % showcaseItems.length]
-    : null;
-
+  const safeIndex = showcaseItems.length ? activeIndex % showcaseItems.length : 0;
+  const activeProduct = showcaseItems.length ? showcaseItems[safeIndex] : null;
   const activeImg = activeProduct
     ? optimizeCloudinaryUrl(resolveImageUrl(activeProduct.imageUrl), 700)
     : "";
@@ -73,7 +93,7 @@ function Hero({ products = [] }) {
       </div>
 
       <div className="hero-split-grid">
-        {/* LEFT COLUMN (②) */}
+        {/* LEFT COLUMN */}
         <div className="hero-left">
           <p className="hero-eyebrow">
             Pakistan&apos;s Premier Hookah Store
@@ -106,7 +126,7 @@ function Hero({ products = [] }) {
             </span>
           </div>
 
-          <Link to="/category/hookahs" className="hero-primary-btn">
+          <Link to={primaryCategoryLink} className="hero-primary-btn">
             SHOP PREMIUM HOOKAHS <span aria-hidden="true">&rarr;</span>
           </Link>
 
@@ -123,31 +143,59 @@ function Hero({ products = [] }) {
           ) : null}
 
           <div className="hero-quick-cats">
-            <Link to="/category/hookahs" className="hero-cat-pill">HOOKAHS</Link>
-            <Link to="/category/flavours" className="hero-cat-pill">FLAVOURS</Link>
-            <Link to="/category/bowls" className="hero-cat-pill">BOWLS</Link>
-            <Link to="/category/accessories" className="hero-cat-pill">ACCESSORIES</Link>
+            {topCategories.length ? (
+              topCategories.map((cat) => (
+                <Link
+                  key={cat.id}
+                  to={`/category/${cat.slug}`}
+                  className="hero-cat-pill"
+                >
+                  {String(cat.name || cat.slug).toUpperCase()}
+                </Link>
+              ))
+            ) : (
+              <Link to="/products" className="hero-cat-pill">
+                BROWSE ALL PRODUCTS
+              </Link>
+            )}
           </div>
         </div>
 
-        {/* RIGHT COLUMN (③): Interactive Featured Product Showcase */}
+        {/* RIGHT COLUMN: Distinct Animated Showcase Card + Thumbnails */}
         {activeProduct ? (
           <div
             className="hero-right"
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
           >
-            <div className="showcase-card">
-              <div className="showcase-media">
-                <img
-                  key={activeProduct.id}
-                  src={activeImg}
-                  alt={activeProduct.name}
-                  className="showcase-img"
-                  decoding="async"
+            <div className="showcase-card showcase-card-pro">
+              {/* 3-second Gold Timer Bar */}
+              <div className="showcase-timer-track" aria-hidden="true">
+                <span
+                  key={`timer-${activeProduct.id}-${paused ? "p" : "r"}`}
+                  className={`showcase-timer-fill${paused ? " is-paused" : ""}`}
                 />
               </div>
-              <div className="showcase-info">
+
+              {/* Floating Counter Badge */}
+              <span className="showcase-counter-badge">
+                {String(safeIndex + 1).padStart(2, "0")} / {String(showcaseItems.length).padStart(2, "0")}
+              </span>
+
+              <Link to={`/product/${activeProduct.id}`} className="showcase-media-link" aria-label={`View ${activeProduct.name}`}>
+                <div className="showcase-media">
+                  <img
+                    key={`img-${activeProduct.id}`}
+                    src={activeImg}
+                    alt={activeProduct.name}
+                    className="showcase-img showcase-img-anim"
+                    decoding="async"
+                  />
+                  <span key={`glare-${activeProduct.id}`} className="showcase-glare-sweep" aria-hidden="true" />
+                </div>
+              </Link>
+
+              <div key={`info-${activeProduct.id}`} className="showcase-info showcase-info-anim">
                 <div className="showcase-meta">
                   <span className="showcase-cat">
                     {activeProduct.categoryName || activeProduct.category || "FEATURED"}
@@ -165,7 +213,7 @@ function Hero({ products = [] }) {
               <div className="showcase-thumbs" role="tablist" aria-label="Featured products">
                 {showcaseItems.map((item, idx) => {
                   const thumbUrl = optimizeCloudinaryUrl(resolveImageUrl(item.imageUrl), 160);
-                  const isActive = idx === activeIndex % showcaseItems.length;
+                  const isActive = idx === safeIndex;
                   return (
                     <button
                       type="button"

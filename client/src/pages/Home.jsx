@@ -68,7 +68,7 @@ function Home() {
   return (
     <>
       <SeoHead path="/" />
-      <Hero products={products} />
+      <Hero products={products} categories={categories} />
       <TrustMarquee />
 
       {loading ? (
