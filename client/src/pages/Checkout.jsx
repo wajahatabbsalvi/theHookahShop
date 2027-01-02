@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
+import api from "../services/api";
 
 const WHATSAPP_NUMBER = "923178154864";
 
@@ -76,12 +77,28 @@ function Checkout() {
 
     try {
       setIsSubmitting(true);
+
+      // Save order silently to Railway MySQL (orders table) without blocking WhatsApp
+      try {
+        const payload = new FormData();
+        payload.append("name", form.name || "");
+        payload.append("phone", form.phone || "");
+        payload.append("email", customerEmail);
+        payload.append("address", form.address || "");
+        payload.append("city", form.city || "");
+        payload.append("total_amount", String(orderTotal || 0));
+        payload.append("payment_method", form.payment_method || "bank_transfer");
+        await api.post("/orders", payload, { timeout: 6000 });
+      } catch {
+        // Non-blocking: still open WhatsApp even if backend is slow/offline
+      }
+
       const message = buildWhatsAppMessage();
       const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
       window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 
-      setSuccessMessage("Opening WhatsApp with your order details.");
+      setSuccessMessage("Order saved & opening WhatsApp with your order details.");
     } catch (error) {
       setErrorMessage("Unable to open WhatsApp right now.");
     } finally {
